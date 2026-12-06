@@ -19,6 +19,7 @@ while (isRunning)
     {
         case "1":
             Console.Write("請輸入待辦內容: ");
+            //加上?是因為Console.ReadLine()可能會回傳null
             string? inputTitle = Console.ReadLine();
 
             //驗證格式
@@ -52,12 +53,19 @@ while (isRunning)
             Console.Write("請輸入要標記為完成的待辦事項編號: ");
             string? inputId = Console.ReadLine();
 
+            //防呆
+            //TryParse 方法會嘗試將字串(inputId)轉換為整數，如果成功，會將結果存入 idToMark 變數，並返回 true
             if (!int.TryParse(inputId, out int idToMark))
             {
                 Console.WriteLine("無效的編號，請輸入數字。");
                 break;
             }
 
+            //尋找待辦事項
+            //=>代表 使得/滿足
+            //t是暫時代稱 也可以寫成 item
+            //t => t.Id == idToMark(Lambda 運算式：搜尋條件）
+            //整行意思是：在 todos 清單中尋找第一個符合條件的 TodoItem，條件是其 Id 屬性等於 idToMark。
             TodoItem? itemToMark = todos.Find(t => t.Id == idToMark);
             if (itemToMark == null)
             {
