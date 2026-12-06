@@ -160,6 +160,7 @@ git merge feature/linq-practice
 驗證與 Commit： 能連續新增 3 筆待辦並正確印出編號與狀態後，提交 feat: 建立 TodoItem 模型與記憶體新增/列出功能。
 
 *************2026/12/5練習*************
+
 階段二：服務層封裝與查詢篩選（LINQ 與例外處理）
 把操作清單的邏輯從 Program.cs 抽離出來，讓主程式只負責顯示與接收輸入。
 
@@ -179,6 +180,7 @@ git merge feature/linq-practice
 驗證與 Commit： 新增資料後關閉終端機，重新 dotnet run 確認資料仍在（記得把測試產生的 todos.json 加入 .gitignore 或保留範例），提交 feat: 整合 System.Text.Json 實現本機檔案持久化。
 
 *************2026/12/6練習*************
+
 階段四：非同步檔案 I/O（async / await）
 接觸現代 C# 最核心的非同步程式設計模式，理解 I/O 等待的寫法。
 
