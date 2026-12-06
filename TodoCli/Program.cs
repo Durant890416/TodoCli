@@ -10,8 +10,9 @@ while (isRunning)
     Console.WriteLine("1. 新增待辦事項");
     Console.WriteLine("2. 列出所有待辦事項");
     Console.WriteLine("3. 只看未完成項目");
-    Console.WriteLine("4. 標記待辦事項為完成");
-    Console.WriteLine("5. 刪除待辦事項");
+    Console.WriteLine("4. 只看已完成項目");
+    Console.WriteLine("5. 標記待辦事項為完成");
+    Console.WriteLine("6. 刪除待辦事項");
     Console.WriteLine("0. 離開");
     Console.Write("請選擇功能: ");
 
@@ -45,6 +46,10 @@ while (isRunning)
             break;
 
         case "4":
+            PrintTodos("已完成的待辦清單", todoService.GetCompleted());
+            break;
+
+        case "5":
             Console.Write("請輸入要標記為完成的待辦事項編號: ");
             string? inputIdToMark = Console.ReadLine();
 
@@ -64,7 +69,7 @@ while (isRunning)
             Console.WriteLine($"已將編號 {idToMark} 的待辦事項標記為完成。");
             break;
 
-        case "5":
+        case "6":
             Console.Write("請輸入要刪除的待辦事項編號: ");
             string? inputIdToDelete = Console.ReadLine();
 
@@ -89,11 +94,11 @@ while (isRunning)
             break;
 
         default:
-            Console.WriteLine("無效的選項，請輸入 1、2、3、4、5 或 0。");
+            Console.WriteLine("無效的選項，請輸入 1、2、3、4、5、6 或 0。");
             break;
     }
 }
-
+//列出全部待辦、未完成項目
 static void PrintTodos(string title, List<TodoItem> todos)
 {
     Console.WriteLine($"\n--- {title} ---");

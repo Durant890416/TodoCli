@@ -11,6 +11,7 @@ public class TodoService
     {
         TodoItem item = new(_nextId, title.Trim());
         _todos.Add(item);
+        // 新增後，流水號自動加 1，確保每個待辦事項都有唯一的編號
         _nextId++;
         return item;
     }
@@ -27,7 +28,11 @@ public class TodoService
         return _todos.Where(t => !t.IsCompleted).ToList();
     }
 
-    // 依編號標記完成；找不到回傳 false，成功回傳 true
+    public List<TodoItem> GetCompleted()
+    {
+        return _todos.Where(t => t.IsCompleted).ToList();
+    }
+
     public bool MarkAsCompleted(int id)
     {
         TodoItem? item = _todos.FirstOrDefault(t => t.Id == id);
@@ -40,7 +45,6 @@ public class TodoService
         return true;
     }
 
-    // 依編號刪除待辦；找不到回傳 false，成功回傳 true
     public bool Delete(int id)
     {
         TodoItem? item = _todos.FirstOrDefault(t => t.Id == id);
