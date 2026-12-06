@@ -15,11 +15,12 @@ public class TodoService
     private int _nextId = 1;
 
     // 讓 JSON 檔案加上縮排與換行，方便打開查看
+    // 共用的 JsonSerializerOptions，避免每次序列化都要重複建立
     private static readonly JsonSerializerOptions _jsonOptions = new()
     {
-        WriteIndented = true,
+        WriteIndented = true, //屬性賦值，後面還有一項，用逗號隔開
         Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
-    };
+    }; //物件初始設定結束，用分號結束整個宣告
 
     public TodoService(string filePath = "todos.json")
     {
