@@ -1,16 +1,23 @@
-using System.Runtime.CompilerServices;
+using System.Text.Json.Serialization;
 
 namespace TodoCli;
 
 public class TodoItem
 {
-    //自動實作屬性(Auto-Implemented Property)
-    public int Id { get; private set; }  //get（取值／讀取）： 允許外部讀取 Id 的值。 set（設值／寫入）： 允許外部修改 Id 的值。
-    public string Title { get; set; }  //get（取值／讀取）： 允許外部讀取 Title 的值。 set（設值／寫入）： 允許外部修改 Title 的值。
-    public bool IsCompleted { get; set; }  //get（取值／讀取）： 允許外部讀取 IsCompleted 的值。 set（設值／寫入）： 允許外部修改 IsCompleted 的值。
-    public DateTime CreatedAt { get; set; }  //get（取值／讀取）： 允許外部讀取 CreatedAt 的值。 set（設值／寫入）： 允許外部修改 CreatedAt 的值。
+    public int Id { get; private set; }
+    public string Title { get; private set; }
+    public bool IsCompleted { get; private set; }
+    public DateTime CreatedAt { get; private set; }
 
-    // 建構式：建立 TodoItem 時自動帶入預設值
+    [JsonConstructor]
+    public TodoItem(int id, string title, bool isCompleted, DateTime createdAt)
+    {
+        Id = id;
+        Title = title;
+        IsCompleted = isCompleted;
+        CreatedAt = createdAt;
+    }
+
     public TodoItem(int id, string title)
     {
         Id = id;
@@ -18,16 +25,15 @@ public class TodoItem
         IsCompleted = false;
         CreatedAt = DateTime.Now;
     }
+
     public void MarkAsCompleted()
     {
         IsCompleted = true;
     }
-    // 覆寫 ToString()，方便在主控台格式化印出
+
     public override string ToString()
     {
-        string status = IsCompleted ? "[完成]" : "[未完成]";
-        return $"#{Id} {status} {Title} (建立時間: {CreatedAt:yyyy-MM-dd HH:mm})";
+        string status = IsCompleted ? "[x]" : "[ ]";
+        return $"{status} #{Id} {Title} (建立於 {CreatedAt:yyyy-MM-dd HH:mm})";
     }
-
-    
 }
