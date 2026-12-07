@@ -13,6 +13,7 @@ while (isRunning)
     Console.WriteLine("4. 只看已完成項目");
     Console.WriteLine("5. 標記待辦事項為完成");
     Console.WriteLine("6. 刪除待辦事項");
+    Console.WriteLine("7. 搜尋待辦事項");
     Console.WriteLine("0. 離開");
     Console.Write("請選擇功能: ");
 
@@ -88,6 +89,20 @@ while (isRunning)
             Console.WriteLine($"已刪除編號 {idToDelete} 的待辦事項。");
             break;
 
+        case "7":
+            Console.Write("請輸入要搜尋的關鍵字: ");
+            string? keyword = Console.ReadLine();
+
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                Console.WriteLine("關鍵字不能為空白，已取消搜尋。");
+                break;
+            }
+
+            List<TodoItem> searchResults = todoService.Search(keyword);
+            PrintTodos($"搜尋結果：包含 \"{keyword}\" 的待辦事項", searchResults);
+            break;
+            
         case "0":
             isRunning = false;
             Console.WriteLine("程式已結束，再見！");

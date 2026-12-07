@@ -118,4 +118,18 @@ public class TodoService
         int maxId = _todos.Max(t => t.Id);
         _nextId = maxId + 1;
     }
+    // 依關鍵字搜尋待辦事項（忽略大小寫）
+    public List<TodoItem> Search(string keyword)
+    {
+        if (string.IsNullOrWhiteSpace(keyword))
+        {
+            return new List<TodoItem>();
+        }
+
+        string trimmedKeyword = keyword.Trim();
+
+        return _todos
+            .Where(t => t.Title.Contains(trimmedKeyword, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
 }
